@@ -1,0 +1,67 @@
+# modules.list - load order for setup.sh and build.sh (one path per line).
+# ORDER MATTERS only for modules that execute statements at load time:
+#   lib/00-config.sh  (variables)  ->  lib/10-section-registry.sh (arrays)  ->
+#   lib/20-logging.sh (creates/truncates log files).
+# Every other module only defines functions. ui/90-main.sh defines main().
+lib/00-config.sh
+lib/10-section-registry.sh
+lib/20-logging.sh
+lib/30-state-tracking.sh
+lib/40-section-status.sh
+lib/50-prechange-backup.sh
+lib/60-section-runner.sh
+lib/65-cli-and-traps.sh
+lib/70-command-runner.sh
+lib/75-prompts-and-display.sh
+lib/80-environment-detection.sh
+lib/85-apt-packages.sh
+lib/86-grub-recovery.sh
+lib/87-secure-downloads.sh
+lib/88-file-helpers.sh
+lib/90-gsettings.sh
+lib/92-app-installers.sh
+lib/94-docker-helpers.sh
+sections/00-preflight.sh
+sections/01-system-update.sh
+sections/02-core-and-vendor-apps.sh
+sections/03-flatpak-apps.sh
+sections/04-docker-repo.sh
+sections/05-fonts.sh
+sections/06-monospace-font.sh
+sections/07-zsh-default-shell.sh
+sections/08-oh-my-zsh-p10k.sh
+sections/09-date-time-privacy.sh
+sections/10-firewall-ufw.sh
+sections/11-nemo-preferences.sh
+sections/12-nemo-enhancements.sh
+sections/13-winboat.sh
+sections/14-jdownloader.sh
+sections/15-vscode-github.sh
+sections/16-openssh-server.sh
+sections/17-timeshift.sh
+sections/18-mounts-and-fstab.sh
+sections/19-dev-cli-tools.sh
+sections/20-diagnostics-bundle.sh
+sections/21-validation-report.sh
+sections/22-ansible-setup.sh
+sections/23-terraform-setup.sh
+sections/24-proxmox-toolkit.sh
+sections/25-synology-toolkit.sh
+sections/26-docker-stack-installer.sh
+sections/27-network-engineer-toolkit.sh
+sections/28-logging-diagnostics-toolkit.sh
+sections/29-media-download-toolkit.sh
+sections/30-laptop-brightness.sh
+sections/31-desktop-environment.sh
+sections/32-diagnostics-dashboard-autofix.sh
+sections/33-ageless-linux.sh
+sections/34-state-history.sh
+sections/35-backup-before-changes.sh
+sections/36-ansible-export.sh
+sections/37-dotfiles-sync.sh
+ui/00-menus.sh
+ui/10-search.sh
+ui/20-favorites.sh
+ui/30-profiles.sh
+ui/40-first-run-wizard.sh
+ui/90-main.sh
